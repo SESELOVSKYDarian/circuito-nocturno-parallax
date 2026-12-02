@@ -1,6 +1,6 @@
 # Circuito nocturno
 
-Fondo interactivo para Windows con un monoplaza en boxes, una pista mojada y un marco de garaje que se desplaza con el mouse. La escena usa tres planos con distinta profundidad y una bruma animada.
+Fondo interactivo para Windows con un monoplaza que avanza y vuelve por el carril de boxes. El reflejo acompaña al auto sobre el asfalto mojado. La tribuna, la pista, la bruma, el auto y el marco del garaje forman cinco planos con distintas respuestas al mouse.
 
 ## Instalar en Lively Wallpaper
 

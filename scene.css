@@ -26,6 +26,100 @@ main {
   will-change: transform;
 }
 
+.asfalto {
+  mask-image: linear-gradient(to bottom, transparent 53%, #000 66%);
+}
+
+.recorrido {
+  position: absolute;
+  left: 57%;
+  bottom: 22%;
+  width: clamp(220px, 34%, 1440px);
+  transform-origin: center bottom;
+  animation: maniobra 16s linear infinite;
+}
+
+.monoplaza {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rueda {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scaleX(.75);
+}
+
+.rueda::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--llanta) center / cover;
+  mask-image: radial-gradient(#000 52%, transparent 70%);
+  animation: rodar 16s linear infinite;
+}
+
+.rueda-delantera {
+  left: 15.46%;
+  top: 64.44%;
+  width: 8.17%;
+  --llanta: url("rueda-delantera.webp");
+}
+
+.rueda-trasera {
+  left: 72.13%;
+  top: 65.2%;
+  width: 9.08%;
+  --llanta: url("rueda-trasera.webp");
+}
+
+.contacto {
+  position: absolute;
+  bottom: -3%;
+  left: 8%;
+  width: 88%;
+  height: 20%;
+  background: radial-gradient(ellipse, #000e 3%, #01030788 45%, transparent 72%);
+  transform: skewX(-16deg);
+}
+
+.reflejo {
+  position: absolute;
+  top: 98%;
+  width: 100%;
+  height: 53%;
+  overflow: hidden;
+  mask-image: linear-gradient(#000d, #0005 41%, transparent 94%);
+  opacity: .32;
+}
+
+.reflejo img {
+  display: block;
+  width: 100%;
+  transform-origin: center top;
+  transform: scaleY(-.55) translateY(-100%) skewX(-2deg);
+  filter: blur(2px) brightness(.78) saturate(1.2);
+}
+
+@keyframes maniobra {
+  0%, 8%, 94%, 100% {
+    transform: translate3d(0, 0, 0) scale(.89);
+    animation-timing-function: ease-in-out;
+  }
+  45%, 55% {
+    transform: translate3d(-23vw, 3.4vh, 0) scale(1.065);
+    animation-timing-function: ease-in-out;
+  }
+}
+
+@keyframes rodar {
+  0%, 8%, 94%, 100% { transform: rotate(0turn); animation-timing-function: ease-in-out; }
+  45%, 55% { transform: rotate(-2turn); animation-timing-function: ease-in-out; }
+}
+
 .bruma {
   position: absolute;
   left: 33%;
@@ -52,5 +146,7 @@ main {
 
 @media (prefers-reduced-motion: reduce) {
   .bruma { animation: none; opacity: .24; }
+  .recorrido { animation: none; transform: scale(.89); }
+  .rueda { display: none; }
   .layer { transform: none !important; will-change: auto; }
 }

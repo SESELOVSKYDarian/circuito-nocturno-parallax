@@ -1,6 +1,6 @@
 {
   "Title": "Circuito nocturno",
-  "Desc": "Monoplaza en boxes con capas que reaccionan al movimiento del mouse.",
+  "Desc": "Monoplaza en movimiento con reflejo sobre la pista mojada y capas interactivas.",
   "Author": "Codex",
   "Type": 1,
   "FileName": "index.html",
