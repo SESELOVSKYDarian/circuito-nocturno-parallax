@@ -1,0 +1,56 @@
+:root {
+  color-scheme: dark;
+  background: #070c13;
+}
+
+html, body, main {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+main {
+  position: relative;
+  isolation: isolate;
+  user-select: none;
+}
+
+.layer {
+  position: absolute;
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+  object-fit: cover;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.bruma {
+  position: absolute;
+  left: 33%;
+  top: 42%;
+  width: 60%;
+  height: 23%;
+  background: radial-gradient(ellipse, #94b8e13d 0%, #648fc122 30%, transparent 69%);
+  animation: deriva 19s ease-in-out infinite alternate;
+}
+
+.sombra {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #05091160, transparent 48%),
+    linear-gradient(0deg, #05091155, transparent 20%, transparent 90%, #05091124);
+}
+
+@keyframes deriva {
+  from { transform: translate3d(-6%, 0, 0); opacity: .27; }
+  to { transform: translate3d(7%, -5%, 0); opacity: .69; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bruma { animation: none; opacity: .24; }
+  .layer { transform: none !important; will-change: auto; }
+}
